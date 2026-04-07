@@ -1,0 +1,99 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portafolio de Productos HGW</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Portafolio de Productos HGW</h1>
+        <p>Descubre nuestros productos de alta calidad</p>
+    </header>
+
+    <main>
+        <div class="view-tabs" role="tablist" aria-label="Vistas principales">
+            <button class="view-tab active" data-view="home" role="tab" aria-selected="true">Inicio</button>
+            <button class="view-tab" data-view="catalog" role="tab" aria-selected="false">Catálogo</button>
+        </div>
+
+        <section id="home-view" class="home-view"></section>
+
+        <section id="catalog-view" class="catalog-view" style="display: none;">
+            <div class="catalog-search">
+                <label class="search-box" for="product-search">
+                    <span class="search-icon" aria-hidden="true">🔍</span>
+                    <input id="product-search" class="search-input" type="search" placeholder="Buscar producto por nombre, descripción o beneficios">
+                    <button id="clear-search" class="clear-search-btn" type="button" aria-label="Limpiar búsqueda">✕</button>
+                </label>
+            </div>
+
+            <div class="filters">
+                <button class="filter-btn active" data-category="all">Todos</button>
+                <button class="filter-btn" data-category="mas-populares">Más Populares</button>
+                <button class="filter-btn" data-category="alimentos">Alimentos</button>
+                <button class="filter-btn" data-category="cuidado-personal">Cuidado Personal</button>
+                <button class="filter-btn" data-category="accesorios">Accesorios</button>
+                <button class="filter-btn" data-category="tecnologia">Equipo</button>
+                <button class="filter-btn" data-category="cosmetico">Cosmético</button>
+            </div>
+
+            <section class="products"></section>
+            <p id="no-results" class="no-results" style="display: none;">No encontramos productos con esa búsqueda.</p>
+        </section>
+    </main>
+
+    <section class="product-details" id="product-details" style="display: none;">
+        <button id="back-btn">Volver</button>
+        <img id="detail-img" src="" alt="">
+        <h2 id="detail-title"></h2>
+        <p id="detail-desc"></p>
+        <p id="detail-price" class="price"></p>
+        <h3>Beneficios</h3>
+        <p id="detail-benefits"></p>
+        <div class="detail-actions">
+            <button id="detail-presentation-btn" class="presentation-btn">📹 Presentación</button>
+            <button id="detail-testimonial-btn" class="testimonial-btn">🎥 Testimonio</button>
+            <a id="buy-btn" href="" class="buy-btn" target="_blank">🛒 Comprar</a>
+            <a id="detail-business-btn" href="" class="buy-btn detail-business-btn" target="_blank">💼 Quiero vender esto</a>
+        </div>
+    </section>
+
+    <div id="video-modal" class="video-modal" style="display: none;">
+        <div class="video-modal-content">
+            <span class="close-video-btn">&times;</span>
+            <h2 id="modal-title"></h2>
+            <div class="video-container">
+                <iframe id="modal-video" width="100%" height="500" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>¿Interesado en nuestros productos? Contáctanos por WhatsApp</p>
+        <a href="https://wa.me/1234567890?text=Hola,%20estoy%20interesado%20en%20sus%20productos" class="whatsapp-btn" target="_blank">Contactar por WhatsApp</a>
+        <p>¿Quieres conocer más sobre nuestro negocio y oportunidades?</p>
+        <a href="https://wa.me/1234567890?text=Hola,%20me%20gustaría%20conocer%20más%20sobre%20el%20negocio%20y%20oportunidades" class="business-btn" target="_blank">Conocer el Negocio</a>
+    </footer>
+
+    <script src="https://www.gstatic.com/firebasejs/12.11.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/12.11.0/firebase-database-compat.js"></script>
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyAwqxt50zEPs8p1QlNRVpzh__8f_ClS5KE",
+            authDomain: "base-de-datos-catalogo-21183.firebaseapp.com",
+            databaseURL: "https://base-de-datos-catalogo-21183-default-rtdb.firebaseio.com",
+            projectId: "base-de-datos-catalogo-21183",
+            storageBucket: "base-de-datos-catalogo-21183.firebasestorage.app",
+            messagingSenderId: "909089057552",
+            appId: "1:909089057552:web:cad91c2b86318f5b195395",
+            measurementId: "G-EYBHCSFQHR"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+        window.firebaseDb = firebase.database();
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
